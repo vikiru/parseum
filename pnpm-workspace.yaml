@@ -1,3 +1,8 @@
+allowBuilds:
+  core-js: true
+  esbuild: true
+  lefthook: true
+
 onlyBuiltDependencies:
   - core-js
   - core-js-pure
@@ -5,7 +10,19 @@ onlyBuiltDependencies:
   - lefthook
 
 overrides:
+  '@tootallnate/once@<2.0.1': ^2.0.1
+  diff@>=6.0.0 <8.0.3: ^8.0.3
+  file-type@>=13.0.0 <21.3.1: ^21.3.1
+  form-data@>=3.0.0 <3.0.5: ^3.0.5
+  html2pdf.js@<0.14.0: ^0.14.0
   jspdf@<=3.0.4: '>=4.0.0'
+  lodash@<=4.17.23: ^4.17.24
+  lodash@>=4.0.0 <=4.17.22: ^4.17.23
+  lodash@>=4.0.0 <=4.17.23: ^4.17.24
   nth-check@<2.0.1: '>=2.0.1'
   postcss@<8.4.31: '>=8.4.31'
+  serialize-javascript@<=7.0.2: ^7.0.3
+  serialize-javascript@>=5.0.0 <7.0.5: ^7.0.5
+  uuid@<11.1.1: ^11.1.1
   webpack-dev-server@<=5.2.0: '>=5.2.1'
+  ws@>=7.0.0 <7.5.11: ^7.5.11
