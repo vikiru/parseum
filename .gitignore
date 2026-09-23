@@ -69,6 +69,7 @@ build/
 # Dependency directories
 node_modules/
 jspm_packages/
+.pnpm-store/
 
 # Snowpack dependency directory (https://snowpack.dev/)
 web_modules/
@@ -157,7 +158,10 @@ dist
 .yarn/install-state.gz
 .pnp.*
 
-pyrefly.toml
+
+experiments/
+.vitest/
+
 openspec
 .agents
 .agent
@@ -206,4 +210,5 @@ skills-lock.json
 .iflow
 .qoder
 .roo
-
+.zvec-grep
+docs
