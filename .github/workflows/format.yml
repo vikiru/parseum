@@ -1,33 +1,37 @@
 name: Format Files
-run-name: Format files using Biome
+run-name: Format files using Oxfmt
 on:
   push:
     branches:
       - main
-permissions:
-  contents: write
-  statuses: write
-  actions: write
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   format:
+    name: Format
     runs-on: ubuntu-latest
+    permissions:
+      contents: write # Push formatting changes.
     steps:
       - name: Checkout repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Setup github-actions[bot] git config
         run: |
           git config --local user.name "github-actions[bot]"
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - name: Setup pnpm and Node.js
+        uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
         with:
-          node-version: "lts/*"
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v4
-        with:
-          version: 10
+          runtime: node@24.22.1
+          install: false
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile # Install from frozen lockfile
+        run: pnpm install --frozen-lockfile --ignore-scripts
       - name: Format files
         run: pnpm run format
       - name: Check for changes
@@ -46,6 +50,8 @@ jobs:
         run: echo "$CHANGES_EXIST"
       - name: Commit formatting changes via GitHub Actions, if changes exist
         if: steps.changes.outputs.changes_exist == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |-
           git commit -m "chore: format files via github actions"
-          git push
+          git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:${GITHUB_REF_NAME}"

@@ -1,28 +1,34 @@
 name: Lint Files
-run-name: Lint files using Biome
+run-name: Lint files using Oxlint
 on:
   pull_request:
     branches:
       - main
-permissions:
-  contents: write
-  statuses: write
-  actions: write
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   lint:
+    name: Lint
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - name: Checkout repo
-        uses: actions/checkout@v4
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          node-version: "lts/*"
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v4
+          persist-credentials: false
+      - name: Setup pnpm and Node.js
+        uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
         with:
-          version: 10
+          runtime: node@24.22.1
+          install: false
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile # Install from frozen lockfile
+        run: pnpm install --frozen-lockfile --ignore-scripts
       - name: Lint files
-        run: pnpm lint
+        run: pnpm lint:typecheck
+      - name: Check formatting
+        run: pnpm format:check
