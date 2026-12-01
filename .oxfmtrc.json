@@ -1,0 +1,21 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 120,
+  "singleQuote": true,
+  "trailingComma": "all",
+  "arrowParens": "always",
+  "ignorePatterns": [
+    "experiments/**",
+    "vitest.config.ts",
+    "src/parser/parser.js",
+    "dist/**",
+    "build/**",
+    "coverage/**",
+    "public/**",
+    ".github/**",
+    "pnpm-lock.yaml",
+    "docs/**",
+    "**/*.md",
+    "**/*.mdx"
+  ]
+}

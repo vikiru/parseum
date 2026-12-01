@@ -1,14 +1,15 @@
-.astro
-todos.md
 *.md
 plans
+todos.md
+experiments/
+
+.astro
 public/data/*.json
 src/data/*.json
 !src/data/.gitkeep
 dist
 build
 
-*.md
 
 # Logs
 logs
@@ -159,8 +160,9 @@ dist
 .pnp.*
 
 
-experiments/
 .vitest/
+
+docs
 
 openspec
 .agents
@@ -195,8 +197,7 @@ skills-lock.json
 .claude
 .continue
 .trae
-.cline 
-.agent
+.cline
 .amazonq
 .augment
 .clinerules
@@ -211,4 +212,3 @@ skills-lock.json
 .qoder
 .roo
 .zvec-grep
-docs
