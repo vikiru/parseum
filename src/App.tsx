@@ -1,10 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
+import { type ChangeEvent, useEffect, useRef, useState } from 'react';
 
 import Footer from './components/Footer/Footer.jsx';
 import NavBar from './components/NavBar/NavBar.jsx';
 import { parse } from './parser/parser.js';
 
-function useDebounce(value, delay) {
+function useDebounce(value: string, delay: number) {
   const [debouncedValue, setDebouncedValue] = useState(value);
 
   useEffect(() => {
@@ -24,8 +24,8 @@ function App() {
   const [text, setText] = useState('');
   const [html, setHTML] = useState('');
   const debouncedText = useDebounce(text, 500);
-  const textareaRef = useRef(null);
-  const divRef = useRef(null);
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const divRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const savedMarkdown = localStorage.getItem('markdown');
@@ -43,7 +43,7 @@ function App() {
     }
   }, [debouncedText]);
 
-  const handleChange = (event) => {
+  const handleChange = (event: ChangeEvent<HTMLTextAreaElement>) => {
     setText(event.target.value);
   };
 
