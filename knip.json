@@ -1,10 +1,13 @@
 {
   "$schema": "https://unpkg.com/knip@5/schema.json",
-  "project": ["tsconfig.json"],
-  "entry": ["src/**/*.{js,mjs,cjs,ts,jsx,tsx,css}", "*.{js,mjs,cjs,ts,jsx,tsx}"],
+  "project": ["src/**/*.{js,jsx,ts,tsx,css}", "test/**/*.js", "*.{js,mjs,mts,ts}"],
+  "entry": ["postcss.config.mjs"],
   "ignoreExportsUsedInFile": {
     "interface": true,
     "type": true
   },
-  "tags": ["-lintignore"]
+  "tags": ["-lintignore"],
+  "ignore": ["src/parser/parser.js", "vitest.config.ts"],
+  "ignoreDependencies": ["mocha", "tsrs"],
+  "vitest": false
 }
