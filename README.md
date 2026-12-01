@@ -110,7 +110,7 @@ Documentation:
 
 Dev Tools:
 
-- [Biome](https://biomejs.dev/)
+- [Oxlint and Oxfmt](https://oxc.rs/)
 - [Knip](https://github.com/webpro-nl/knip)
 - [Peggy.js Online Editor](https://peggyjs.org/online)
 
@@ -165,13 +165,13 @@ pnpm build
 pnpm preview
 ```
 
-5. Lint files using [Biome](https://biomejs.dev).
+5. Lint files using Oxlint.
 
 ```bash
 pnpm lint
 ```
 
-6. Format files using [Biome](https://biomejs.dev).
+6. Format files using Oxfmt.
 
 ```bash
 pnpm format
