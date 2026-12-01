@@ -1,6 +1,6 @@
 {
   "name": "parseum",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "A markdown to HTML parser and editor built using Peggy.js, React, TailwindCSS and DaisyUI.",
   "keywords": [
