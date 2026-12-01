@@ -110,7 +110,7 @@ Documentation:
 
 Dev Tools:
 
-- [Oxlint and Oxfmt](https://oxc.rs/)
+- [Oxlint](https://oxc.rs/docs/guide/usage/linter), [Oxfmt](https://oxc.rs/docs/guide/usage/formatter.html)
 - [Knip](https://github.com/webpro-nl/knip)
 - [Peggy.js Online Editor](https://peggyjs.org/online)
 
@@ -165,13 +165,13 @@ pnpm build
 pnpm preview
 ```
 
-5. Lint files using Oxlint.
+5. Lint frontend code using [Oxlint](https://oxc.rs/docs/guide/usage/linter):
 
 ```bash
 pnpm lint
 ```
 
-6. Format files using Oxfmt.
+6. Format files using [Oxfmt](https://oxc.rs/docs/guide/usage/formatter.html):
 
 ```bash
 pnpm format
