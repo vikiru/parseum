@@ -8,6 +8,6 @@
   },
   "tags": ["-lintignore"],
   "ignore": ["src/parser/parser.js", "vitest.config.ts"],
-  "ignoreDependencies": ["mocha", "tsrs"],
+  "ignoreDependencies": ["mocha", "oxlint-tailwindcss", "tsrs"],
   "vitest": false
 }
