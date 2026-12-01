@@ -1,35 +1,37 @@
 name: Release
 run-name: Automate release using semantic-release
 on:
-  workflow_run:
-    workflows:
-      - "Format Files"
-    types:
-      - completed
-permissions:
-  contents: write # to be able to publish a GitHub release
-  issues: write # to be able to comment on released issues
-  pull-requests: write # to be able to comment on released pull requests
+  push:
+    branches:
+      - main
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   release:
     name: Release
     runs-on: ubuntu-latest
+    permissions:
+      contents: write # to be able to publish a GitHub release
+      issues: write # to be able to comment on released issues
+      pull-requests: write # to be able to comment on released pull requests
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+          persist-credentials: false
+      - name: Setup pnpm and Node.js
+        uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
         with:
-          node-version: "lts/*"
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v4
-        with:
-          version: 10
+          runtime: node@24.22.1
+          install: false
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile # Install from frozen lockfile
+        run: pnpm install --frozen-lockfile --ignore-scripts
       - name: Release
         env:
-          GH_TOKEN: ${{ secrets.GH_TOKEN }}
-        run: pnpm dlx semantic-release
+          GITHUB_TOKEN: ${{ github.token }}
+        run: pnpm exec semantic-release
