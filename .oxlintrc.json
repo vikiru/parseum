@@ -1,6 +1,12 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "plugins": ["eslint", "oxc", "react", "jsx-a11y", "typescript", "unicorn"],
+  "jsPlugins": ["oxlint-tailwindcss"],
+  "settings": {
+    "tailwindcss": {
+      "entryPoint": "src/index.css"
+    }
+  },
   "categories": {
     "correctness": "warn",
     "suspicious": "warn",
@@ -11,8 +17,32 @@
     "react/no-array-index-key": "off",
     "react/no-danger": "off",
     "no-console": "off",
-    "no-unused-vars": "off"
+    "no-unused-vars": "off",
+    "tailwindcss/no-unknown-classes": "error",
+    "tailwindcss/no-duplicate-classes": "error",
+    "tailwindcss/no-conflicting-classes": "error",
+    "tailwindcss/no-deprecated-classes": "error"
   },
+  "overrides": [
+    {
+      "files": [
+        "src/App.tsx",
+        "src/components/Footer/Footer.jsx",
+        "src/components/NavBar/NavBar.jsx",
+        "src/components/ui/navigation-menu.tsx",
+        "src/components/ui/sonner.tsx"
+      ],
+      "rules": { "tailwindcss/no-unknown-classes": "warn" }
+    },
+    {
+      "files": ["src/components/ui/breadcrumb.tsx"],
+      "rules": { "tailwindcss/no-deprecated-classes": "warn" }
+    },
+    {
+      "files": ["src/components/ui/select.tsx"],
+      "rules": { "tailwindcss/no-conflicting-classes": "warn" }
+    }
+  ],
   "ignorePatterns": [
     "experiments/**",
     "src/parser/parser.js",
